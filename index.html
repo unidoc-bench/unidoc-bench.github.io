@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UniDoc-Bench: A Unified Benchmark for Document-Centric Multimodal RAG">
+  <meta property="og:title" content="UniDoc-Bench: A Unified Benchmark for Document-Centric Multimodal RAG">
+  <meta property="og:description" content="The first large-scale, realistic benchmark for MM-RAG built from 70k real-world PDF pages across eight domains.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/SalesforceAIResearch/UniDoc-Bench/main/image_README/sunburst_fig_domains.png">
+  <title>UniDoc-Bench: Document-Centric Multimodal RAG Benchmark</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<div class="header">
+  <div class="inner-header flex">
+    <div class="container">
+      <h1 class="title-text">
+        <span class="title-accent">UniDoc-Bench</span>
+      </h1>
+      <h2 class="subtitle-text">
+        A Unified Benchmark for Document-Centric Multimodal RAG
+      </h2>
+
+      <p id="typing" class="tagline">
+        <strong>70K Real-World PDF Pages &middot; 8 Domains &middot; 1,600 Multimodal QA Pairs</strong>
+      </p>
+
+      <!-- Badges -->
+      <div class="badge-row">
+        <a href="https://arxiv.org/abs/2510.03663" target="_blank">
+          <img src="https://img.shields.io/badge/arXiv-2510.03663-b31b1b?logo=arxiv" alt="arXiv" class="badge-img">
+        </a>
+        <a href="https://github.com/SalesforceAIResearch/UniDoc-Bench" target="_blank">
+          <img src="https://img.shields.io/badge/GitHub-Code-9DC3E6?logo=github&logoColor=white" alt="GitHub" class="badge-img">
+        </a>
+        <a href="https://huggingface.co/datasets/Salesforce/UniDoc-Bench" target="_blank">
+          <img src="https://img.shields.io/badge/Dataset-HuggingFace-ffae00?logo=huggingface" alt="Dataset" class="badge-img">
+        </a>
+      </div>
+
+      <!-- Affiliation -->
+      <p class="affiliation">
+        <img src="icons/salesforce_logo.svg" alt="Salesforce" width="40" class="affiliation-logo">
+        <a href="https://www.salesforceairesearch.com/" target="_blank" class="affiliation-link">
+          Salesforce AI Research
+        </a>
+      </p>
+
+      <!-- Authors -->
+      <div class="author-list">
+        <a href="https://xiangyu-peng.github.io/" target="_blank"><span class="author">Xiangyu Peng</span></a>
+        <a href="https://canqin.tech/" target="_blank"><span class="author">Can Qin</span></a>
+        <span class="author">Zeyuan Chen</span>
+        <span class="author">Ran Xu</span>
+        <span class="author">Caiming Xiong</span>
+        <a href="https://jasonwu0731.github.io/" target="_blank"><span class="author">Chien-Sheng Wu</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Waves -->
+  <div>
+    <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+         viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+      <defs>
+        <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"/>
+      </defs>
+      <g class="parallax">
+        <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7)"/>
+        <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)"/>
+        <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)"/>
+        <use xlink:href="#gentle-wave" x="48" y="7" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ==================== ABSTRACT ==================== -->
+<section class="section" id="abstract">
+  <div class="container content-container">
+    <h2 class="section-title">Abstract</h2>
+    <p class="abstract-text">
+      Multimodal Retrieval-Augmented Generation (MM-RAG) is a key approach for applying large language models (LLMs) 
+      and agents to real-world knowledge bases, yet current evaluations are fragmented &mdash; focusing on either text 
+      or images in isolation, or simplified multimodal setups, failing to capture document-centric multimodal use cases. 
+      We introduce <strong>UniDoc-Bench</strong>, the first large-scale, realistic benchmark for MM-RAG built from 
+      <strong>70K real-world PDF pages</strong> across <strong>8 domains</strong>. Our pipeline extracts and links evidence from text, 
+      tables, and figures, then generates <strong>1,600 multimodal QA pairs</strong> spanning factual retrieval, comparison, 
+      summarization, and logical reasoning queries. To ensure reliability, 20% of QA pairs are validated by multiple 
+      human annotators and expert adjudication. UniDoc-Bench supports apples-to-apples comparison across four paradigms: 
+      (1) text-only, (2) image-only, (3) multimodal text-image fusion, and (4) multimodal joint retrieval &mdash; under 
+      a unified protocol with standardized candidate pools, prompts, and evaluation metrics.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== KEY FINDINGS ==================== -->
+<section class="section section-alt" id="findings">
+  <div class="container content-container">
+    <h2 class="section-title">Key Findings</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="finding-card">
+          <div class="finding-icon"><i class="fas fa-chart-line"></i></div>
+          <h4>Performance Insights</h4>
+          <ul>
+            <li>Multimodal text-image fusion RAG systems <strong>consistently outperform</strong> both unimodal and jointly multimodal embedding-based retrieval</li>
+            <li>Neither text nor images alone are sufficient for optimal document understanding</li>
+            <li>Current multimodal embeddings remain inadequate for complex document-centric tasks</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="finding-card">
+          <div class="finding-icon"><i class="fas fa-database"></i></div>
+          <h4>Benchmark Scale</h4>
+          <ul>
+            <li><strong>70,000</strong> real-world PDF pages across <strong>8</strong> diverse domains</li>
+            <li><strong>1,600</strong> multimodal QA pairs with <strong>20%</strong> expert validation</li>
+            <li>Four query types: factual retrieval, comparison, summarization, and logical reasoning</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="finding-card">
+          <div class="finding-icon"><i class="fas fa-magnifying-glass"></i></div>
+          <h4>Analysis Capabilities</h4>
+          <ul>
+            <li>Reveals when and how visual context complements textual evidence</li>
+            <li>Systematic failure mode identification</li>
+            <li>Actionable guidance for developing robust MM-RAG pipelines</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DOMAIN DISTRIBUTION ==================== -->
+<section class="section" id="overview">
+  <div class="container content-container">
+    <h2 class="section-title">Domain Distribution</h2>
+    <div class="figure-container">
+      <img src="https://raw.githubusercontent.com/SalesforceAIResearch/UniDoc-Bench/main/image_README/sunburst_fig_domains.png"
+           alt="UniDoc-Bench Domain Distribution" class="figure-img">
+    </div>
+    <p class="figure-caption">
+      UniDoc-Bench covers 8 diverse domains: Healthcare, Finance, Legal, Education, Energy, Construction, 
+      Commerce &amp; Manufacturing, and CRM &mdash; with a total of 70,000 real-world PDF pages.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== FOUR PARADIGMS ==================== -->
+<section class="section section-alt" id="paradigms">
+  <div class="container content-container">
+    <h2 class="section-title">Four RAG Paradigms</h2>
+    <p class="text-center mb-4">
+      UniDoc-Bench supports apples-to-apples comparison across four retrieval-augmented generation paradigms:
+    </p>
+    <div class="row">
+      <div class="col-md-3 col-sm-6">
+        <div class="paradigm-card">
+          <div class="paradigm-icon"><i class="fas fa-file-lines"></i></div>
+          <h5>Text-Only</h5>
+          <p>Traditional text-based retrieval and generation</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="paradigm-card">
+          <div class="paradigm-icon"><i class="fas fa-image"></i></div>
+          <h5>Image-Only</h5>
+          <p>Visual document retrieval and understanding</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="paradigm-card">
+          <div class="paradigm-icon"><i class="fas fa-object-group"></i></div>
+          <h5>Text-Image Fusion</h5>
+          <p>Combined multimodal text and image retrieval</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="paradigm-card">
+          <div class="paradigm-icon"><i class="fas fa-layer-group"></i></div>
+          <h5>Joint Retrieval</h5>
+          <p>Joint embedding-based multimodal retrieval</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DATASET STATS ==================== -->
+<section class="section" id="dataset">
+  <div class="container content-container">
+    <h2 class="section-title">Dataset Statistics</h2>
+    <div class="table-responsive">
+      <table class="table table-striped stats-table">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>PDF Count</th>
+            <th>Archive Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Healthcare</td><td>1,098</td><td>1.19 GB</td></tr>
+          <tr><td>Education</td><td>812</td><td>816.9 MB</td></tr>
+          <tr><td>Construction</td><td>736</td><td>844.2 MB</td></tr>
+          <tr><td>Energy</td><td>766</td><td>708.4 MB</td></tr>
+          <tr><td>CRM</td><td>776</td><td>704.7 MB</td></tr>
+          <tr><td>Legal</td><td>909</td><td>541.4 MB</td></tr>
+          <tr><td>Commerce &amp; Manufacturing</td><td>719</td><td>504.9 MB</td></tr>
+          <tr><td>Finance</td><td>621</td><td>360.8 MB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="section section-alt" id="contact">
+  <div class="container content-container">
+    <h2 class="section-title">Contact</h2>
+    <p><strong>Name:</strong> <a href="https://xiangyu-peng.github.io/" target="_blank">Xiangyu Peng</a></p>
+    <p><strong>Email:</strong> <a href="mailto:becky.peng@salesforce.com">becky.peng@salesforce.com</a></p>
+  </div>
+</section>
+
+<!-- ==================== BIBTEX ==================== -->
+<section class="section" id="bibtex">
+  <div class="container content-container">
+    <h2 class="section-title">BibTeX</h2>
+    <pre class="bibtex-block"><code>@article{peng2025unidoc,
+  title={UNIDOC-BENCH: A Unified Benchmark for Document-Centric Multimodal RAG},
+  author={Peng, Xiangyu and Qin, Can and Chen, Zeyuan and Xu, Ran and Xiong, Caiming and Wu, Chien-Sheng},
+  journal={arXiv preprint arXiv:2510.03663},
+  year={2025}
+}</code></pre>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="https://arxiv.org/abs/2510.03663"><i class="fas fa-file-pdf"></i></a>
+      <a href="https://github.com/SalesforceAIResearch/UniDoc-Bench"><i class="fab fa-github"></i></a>
+      <a href="https://huggingface.co/datasets/Salesforce/UniDoc-Bench"><i class="fas fa-database"></i></a>
+    </div>
+    <p class="footer-text">
+      This webpage is adapted from
+      <a href="https://strefer.github.io/">Strefer</a>.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
